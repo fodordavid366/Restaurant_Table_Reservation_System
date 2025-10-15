@@ -1,0 +1,214 @@
+Index: index.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/index.html b/index.php
+rename from index.html
+rename to index.php
+--- a/index.html	(revision abd72ef79fa2211c8b1ae02d1d83d7ab12253e2b)
++++ b/index.php	(date 1724846212883)
+@@ -191,8 +191,6 @@
+         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+             <span class="navbar-toggler-icon"></span>
+         </button>
+-
+-<!--        Navbar-->
+         <div class="collapse navbar-collapse justify-content-end" id="collapsibleNavbar">
+             <ul class="navbar-nav text-center">
+                 <li class="nav-item">
+Index: registration-page-modification.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Regisztráció</title>\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n\r\n<!--    Bootstrap icons-->\r\n    <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css\">\r\n    <!--    Google Fonts-->\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap\" rel=\"stylesheet\">\r\n\r\n    <script src=\"js/script.js\"></script>\r\n\r\n    <style>\r\n        body {\r\n            background-image: url('images/registration_bg.jpg');\r\n            background-size: cover;\r\n            background-position: center;\r\n            background-repeat: no-repeat;\r\n            min-height: 100vh;\r\n            display: flex;\r\n            justify-content: center;\r\n            align-items: center;\r\n        }\r\n\r\n\r\n        .registration-form {\r\n            background-color: rgba(0, 0, 0, 0.8);\r\n            padding: 30px;\r\n            border-radius: 10px;\r\n            color: white;\r\n        }\r\n\r\n\r\n        .btn-signin {\r\n            background-color: #ff4500;\r\n            border-color: #ff4500;\r\n            color: white;\r\n            font-weight: bold;\r\n        }\r\n\r\n        .btn-signin:hover {\r\n            background-color: #ff5733;\r\n            border-color: #ff5733;\r\n        }\r\n\r\n        h1 {\r\n            text-align: center;\r\n            margin-bottom: 20px;\r\n            font-size: 1.75rem;\r\n            font-family: \"Dancing Script\", cursive;\r\n            }\r\n        }\r\n\r\n\r\n\r\n    </style>\r\n</head>\r\n<body>\r\n<header class=\"bg-dark text-light py-3\">\r\n    <!--    <div class=\"container d-flex justify-content-center align-items-center\">-->\r\n\r\n    <!--        <nav>-->\r\n    <!--            <a href=\"#\" class=\"text-warning me-3\">Home</a>-->\r\n    <!--            <a href=\"#\" class=\"text-warning\">Login</a>-->\r\n    <!--        </nav>-->\r\n    <!--    </div>-->\r\n</header>\r\n\r\n<!-- Felhasználó Form -->\r\n<form id=\"customer-form\" class=\"registration-form border p-4 rounded shadow mx-auto\" style=\"max-width: 550px; width: 100%;\">\r\n    <h1 class=\"h3 mb-0\">Profil</h1>\r\n    <br>\r\n    <div class=\"d-flex justify-content-center\">\r\n        <i class=\"bi bi-person-circle h1 mb-0\"></i>\r\n    </div>\r\n\r\n    <!-- Lastname -->\r\n    <div class=\"d-flex align-items-center mb-3\">\r\n        <div class=\"me-2 flex-grow-1\">\r\n            <label for=\"last_name\" class=\"form-label\">Vezetéknév</label>\r\n            <input type=\"text\" class=\"form-control\" id=\"last_name\" placeholder=\"vezetéknév\" disabled>\r\n        </div>\r\n\r\n        <div class=\"me-2 d-flex align-items-center\">\r\n            <input type=\"checkbox\" id=\"last_name_mod\" class=\"d-none\">\r\n            <label for=\"last_name_mod\" class=\"form-label mb-0\">\r\n                <i class=\"bi bi-pencil\"></i>\r\n            </label>\r\n        </div>\r\n    </div>\r\n\r\n    <!-- Firstname -->\r\n    <div class=\"d-flex align-items-center mb-3\">\r\n        <div class=\"me-2 flex-grow-1\">\r\n            <label for=\"first_name\" class=\"form-label\">Keresztnév</label>\r\n            <input type=\"text\" class=\"form-control\" id=\"first_name\" placeholder=\"keresztnév\" disabled>\r\n        </div>\r\n\r\n        <div class=\"me-2 d-flex align-items-center\">\r\n            <input type=\"checkbox\" id=\"first_name_mod\" class=\"d-none\">\r\n            <label for=\"first_name_mod\" class=\"form-label mb-0\">\r\n                <i class=\"bi bi-pencil\"></i>\r\n            </label>\r\n        </div>\r\n    </div>\r\n\r\n    <!-- Old Password -->\r\n    <div class=\"d-flex align-items-center mb-3\">\r\n        <div class=\"me-2 flex-grow-1\">\r\n            <label for=\"password\" class=\"form-label\">Régi jelszó</label>\r\n            <input type=\"password\" class=\"form-control passwordVisibiliy\" id=\"password\" placeholder=\"régi jelszó\">\r\n            <span id=\"strengthDisp\" class=\"badge displayBadge\"></span>\r\n        </div>\r\n\r\n        <div class=\"me-2 d-flex align-items-center\">\r\n            <input type=\"checkbox\" id=\"old_password_mod\" class=\"d-none\" onchange=\"toggleNewPasswordFields()\">\r\n            <label for=\"old_password_mod\" class=\"form-label mb-0\">\r\n                <i class=\"bi bi-pencil\"></i>\r\n            </label>\r\n        </div>\r\n    </div>\r\n\r\n    <!-- New Passwords (hidden by default) -->\r\n    <div id=\"new-password-fields\" class=\"d-none\">\r\n        <div class=\"mb-3\">\r\n            <label for=\"new_password\" class=\"form-label\">Új jelszó</label>\r\n            <input type=\"password\" class=\"form-control\" id=\"new_password\" placeholder=\"új jelszó\">\r\n        </div>\r\n        <div class=\"mb-3\">\r\n            <label for=\"confirm_new_password\" class=\"form-label\">Új jelszó megerősítés</label>\r\n            <input type=\"password\" class=\"form-control\" id=\"confirm_new_password\" placeholder=\"új jelszó megerősítés\">\r\n        </div>\r\n    </div>\r\n\r\n\r\n<!--Phone number-->\r\n    <div class=\"d-flex align-items-center mb-3\">\r\n        <div class=\"me-2 flex-grow-1\">\r\n            <label for=\"phone_number\" class=\"form-label\">Telefonszám</label>\r\n            <input type=\"text\" class=\"form-control\" id=\"phone_number\" placeholder=\"+381 657997321\" disabled>\r\n        </div>\r\n\r\n\r\n        <div class=\"me-2 d-flex align-items-center\">\r\n            <input type=\"checkbox\" id=\"phone_number_mod\" class=\"d-none\">\r\n            <label for=\"phone_number_mod\" class=\"form-label mb-0\">\r\n                <i class=\"bi bi-pencil\"></i>\r\n            </label>\r\n        </div>\r\n    </div>\r\n\r\n\r\n\r\n<!--    Birthdate-->\r\n    <div class=\"d-flex align-items-center mb-3\">\r\n        <div class=\"me-2 flex-grow-1\">\r\n            <label for=\"birth_date\" class=\"form-label\">Születésnap</label>\r\n            <input type=\"date\" class=\"form-control\" id=\"birth_date\">\r\n        </div>\r\n\r\n\r\n        <div class=\"me-2 d-flex align-items-center\">\r\n            <input type=\"checkbox\" id=\"birth_date_mod\" class=\"d-none\">\r\n            <label for=\"birth_date_mod\" class=\"form-label mb-0\">\r\n                <i class=\"bi bi-pencil\"></i>\r\n            </label>\r\n        </div>\r\n    </div>\r\n    </form>\r\n\r\n<script src=\"js/functions.js\"></script>\r\n\r\n\r\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\"></script>\r\n\r\n</body>\r\n</html>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/registration-page-modification.php b/registration-page-modification.php
+--- a/registration-page-modification.php	(revision abd72ef79fa2211c8b1ae02d1d83d7ab12253e2b)
++++ b/registration-page-modification.php	(date 1724847023949)
+@@ -61,15 +61,30 @@
+     </style>
+ </head>
+ <body>
+-<header class="bg-dark text-light py-3">
+-    <!--    <div class="container d-flex justify-content-center align-items-center">-->
+-
+-    <!--        <nav>-->
+-    <!--            <a href="#" class="text-warning me-3">Home</a>-->
+-    <!--            <a href="#" class="text-warning">Login</a>-->
+-    <!--        </nav>-->
+-    <!--    </div>-->
+-</header>
++<!-- Navbar -->
++<nav class="navbar navbar-expand-sm navbar-dark fixed-top">
++    <div class="container-fluid justify-content-center">
++        <a class="navbar-brand" href="#">
++            <img src="images/logo.png" width="70" height="55" alt="">
++        </a>
++        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
++            <span class="navbar-toggler-icon"></span>
++        </button>
++        <div class="collapse navbar-collapse justify-content-end" id="collapsibleNavbar">
++            <ul class="navbar-nav text-center">
++                <li class="nav-item">
++                    <a class="nav-link" href="index.php">Kezdőoldal</a>
++                </li>
++                <li class="nav-item">
++                    <a class="nav-link" href="table-reservation.php">Asztalfoglalás</a>
++                </li>
++                <li class="nav-item">
++                    <a class="nav-link" href="#">Menü</a>
++                </li>
++            </ul>
++        </div>
++    </div>
++</nav>
+ 
+ <!-- Felhasználó Form -->
+ <form id="customer-form" class="registration-form border p-4 rounded shadow mx-auto" style="max-width: 550px; width: 100%;">
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"14ad345a-1f52-4b77-bf02-b785d24c0685\" name=\"Changes\" comment=\"git test\">\r\n      <change beforePath=\"$PROJECT_DIR$/functions.php\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/functions.php\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"ComposerSettings\">\r\n    <execution />\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"HTML File\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitLabMergeRequestFiltersHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPENED&quot;,\r\n    &quot;assignee&quot;: {\r\n      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,\r\n      &quot;username&quot;: &quot;davidfodor366&quot;,\r\n      &quot;fullname&quot;: &quot;David Fodor&quot;\r\n    }\r\n  }\r\n}</component>\r\n  <component name=\"GitLabMergeRequestsSettings\">{\r\n  &quot;selectedUrlAndAccountId&quot;: {\r\n    &quot;first&quot;: &quot;https://gitlab.com/davidfodor366/webprogramozas-projekt.git&quot;,\r\n    &quot;second&quot;: &quot;a466d064-fbb7-416d-a7c2-cdc022e8fc27&quot;\r\n  }\r\n}</component>\r\n  <component name=\"MarkdownSettingsMigration\">\r\n    <option name=\"stateVersion\" value=\"1\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 4\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2kvNF25F62K9RQLoIZKKVa5eoyA\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,\r\n    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,\r\n    &quot;git-widget-placeholder&quot;: &quot;main&quot;,\r\n    &quot;last_opened_file_path&quot;: &quot;C:/wamp64/www/Web_project&quot;,\r\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\r\n    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,\r\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\r\n  },\r\n  &quot;keyToStringList&quot;: {\r\n    &quot;GitStage.ChangesTree.GroupingKeys&quot;: [\r\n      &quot;directory&quot;,\r\n      &quot;module&quot;,\r\n      &quot;repository&quot;\r\n    ]\r\n  }\r\n}</component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-php-predefined-ba97393d7c68-6f8e3395a2b4-com.jetbrains.php.sharedIndexes-PS-233.14475.35\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"14ad345a-1f52-4b77-bf02-b785d24c0685\" name=\"Changes\" comment=\"\" />\r\n      <created>1724159982364</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1724159982364</updated>\r\n      <workItem from=\"1724159983403\" duration=\"2750000\" />\r\n      <workItem from=\"1724169673442\" duration=\"20884000\" />\r\n      <workItem from=\"1724340977082\" duration=\"1916000\" />\r\n      <workItem from=\"1724342953935\" duration=\"20496000\" />\r\n      <workItem from=\"1724782309272\" duration=\"7034000\" />\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"git test\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724161972627</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724161972627</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00002\" summary=\"new design\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724190525155</created>\r\n      <option name=\"number\" value=\"00002\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724190525157</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00003\" summary=\"new design\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724190547323</created>\r\n      <option name=\"number\" value=\"00003\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724190547323</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00004\" summary=\"new page\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724240854001</created>\r\n      <option name=\"number\" value=\"00004\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724240854002</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00005\" summary=\"update\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724240918982</created>\r\n      <option name=\"number\" value=\"00005\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00005\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724240918982</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00006\" summary=\"update 1.2\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724497088160</created>\r\n      <option name=\"number\" value=\"00006\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00006\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724497088160</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"7\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"git test\" />\r\n    <MESSAGE value=\"new design\" />\r\n    <MESSAGE value=\"new page\" />\r\n    <MESSAGE value=\"update\" />\r\n    <MESSAGE value=\"update 1.2\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"update 1.2\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision abd72ef79fa2211c8b1ae02d1d83d7ab12253e2b)
++++ b/.idea/workspace.xml	(date 1724858060068)
+@@ -19,6 +19,7 @@
+     <option name="RECENT_TEMPLATES">
+       <list>
+         <option value="HTML File" />
++        <option value="CSS File" />
+       </list>
+     </option>
+   </component>
+@@ -53,30 +54,31 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent">{
+-  &quot;keyToString&quot;: {
+-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+-    &quot;last_opened_file_path&quot;: &quot;C:/wamp64/www/Web_project&quot;,
+-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+-    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
+-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
++  <component name="PropertiesComponent"><![CDATA[{
++  "keyToString": {
++    "DefaultHtmlFileTemplate": "HTML File",
++    "RunOnceActivity.OpenProjectViewOnStart": "true",
++    "RunOnceActivity.ShowReadmeOnStart": "true",
++    "WebServerToolWindowFactoryState": "false",
++    "git-widget-placeholder": "main",
++    "last_opened_file_path": "C:/wamp64/www/Web_project",
++    "list.type.of.created.stylesheet": "CSS",
++    "node.js.detected.package.eslint": "true",
++    "node.js.detected.package.tslint": "true",
++    "node.js.selected.package.eslint": "(autodetect)",
++    "node.js.selected.package.tslint": "(autodetect)",
++    "nodejs_package_manager_path": "npm",
++    "settings.editor.selected.configurable": "vcs.Git",
++    "vue.rearranger.settings.migration": "true"
+   },
+-  &quot;keyToStringList&quot;: {
+-    &quot;GitStage.ChangesTree.GroupingKeys&quot;: [
+-      &quot;directory&quot;,
+-      &quot;module&quot;,
+-      &quot;repository&quot;
++  "keyToStringList": {
++    "GitStage.ChangesTree.GroupingKeys": [
++      "directory",
++      "module",
++      "repository"
+     ]
+   }
+-}</component>
++}]]></component>
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+@@ -96,7 +98,7 @@
+       <workItem from="1724169673442" duration="20884000" />
+       <workItem from="1724340977082" duration="1916000" />
+       <workItem from="1724342953935" duration="20496000" />
+-      <workItem from="1724782309272" duration="7034000" />
++      <workItem from="1724782309272" duration="9392000" />
+     </task>
+     <task id="LOCAL-00001" summary="git test">
+       <option name="closed" value="true" />
+@@ -146,7 +148,23 @@
+       <option name="project" value="LOCAL" />
+       <updated>1724497088160</updated>
+     </task>
+-    <option name="localTasksCounter" value="7" />
++    <task id="LOCAL-00007" summary="update 1.2">
++      <option name="closed" value="true" />
++      <created>1724845525151</created>
++      <option name="number" value="00007" />
++      <option name="presentableId" value="LOCAL-00007" />
++      <option name="project" value="LOCAL" />
++      <updated>1724845525151</updated>
++    </task>
++    <task id="LOCAL-00008" summary="update 2.0">
++      <option name="closed" value="true" />
++      <created>1724845536987</created>
++      <option name="number" value="00008" />
++      <option name="presentableId" value="LOCAL-00008" />
++      <option name="project" value="LOCAL" />
++      <updated>1724845536987</updated>
++    </task>
++    <option name="localTasksCounter" value="9" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -158,6 +176,7 @@
+     <MESSAGE value="new page" />
+     <MESSAGE value="update" />
+     <MESSAGE value="update 1.2" />
+-    <option name="LAST_COMMIT_MESSAGE" value="update 1.2" />
++    <MESSAGE value="update 2.0" />
++    <option name="LAST_COMMIT_MESSAGE" value="update 2.0" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: login.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Food Login Page</title>\r\n    <!-- Bootstrap CSS -->\r\n    <link href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    <style>\r\n        body {\r\n            background-color: #000;\r\n            background-image: url('images/pic2.jpg');\r\n            background-size: cover;\r\n            background-repeat: no-repeat;\r\n            display: flex;\r\n            justify-content: center;\r\n            align-items: center;\r\n            height: 100vh;\r\n            color: white;\r\n        }\r\n\r\n        .login-container {\r\n            background-color: rgba(0, 0, 0, 0.8);\r\n            padding: 30px;\r\n            border-radius: 10px;\r\n            display: flex;\r\n            align-items: center;\r\n            max-width: 800px;\r\n            position: relative;\r\n            border: 2px solid rgba(255, 255, 255, 0.5);\r\n        }\r\n\r\n        .restaurant-name {\r\n            font-size: 24px;\r\n            color: #fff;\r\n            text-align: center;\r\n            margin-bottom: 20px;\r\n            position: absolute;\r\n            top: 30px;\r\n            left: 25%;\r\n            transform: translateX(-50%);\r\n            z-index: 10;\r\n            font-weight: bold;\r\n        }\r\n\r\n            .food-image {\r\n                flex: 1;\r\n                text-align: center;\r\n            }\r\n\r\n            .food-image img {\r\n                max-width: 100%;\r\n                height: auto;\r\n            }\r\n\r\n            .login-form {\r\n                flex: 1;\r\n                padding: 20px;\r\n            }\r\n\r\n            .login-form h2 {\r\n                margin-bottom: 20px;\r\n                font-weight: bold;\r\n                text-align: center;\r\n            }\r\n\r\n            .login-form .form-control {\r\n                background-color: #222;\r\n                border: 1px solid #444;\r\n                color: white;\r\n            }\r\n\r\n            .btn-signin {\r\n                background-color: #ff4500;\r\n                border-color: #ff4500;\r\n                color: white;\r\n                font-weight: bold;\r\n            }\r\n\r\n            .btn-signin:hover {\r\n                background-color: #ff5733;\r\n                border-color: #ff5733;\r\n            }\r\n\r\n            .social-buttons {\r\n                margin-top: 15px;\r\n                text-align: center;\r\n            }\r\n\r\n            .social-buttons .btn {\r\n                margin: 0 5px;\r\n                border-radius: 50%;\r\n                color: white;\r\n            }\r\n\r\n            .form-footer {\r\n                margin-top: 20px;\r\n                text-align: center;\r\n            }\r\n\r\n            .form-footer a {\r\n                color: #ff4500;\r\n            }\r\n        @media (max-width: 768px) {\r\n            .login-container {\r\n                flex-direction: column;\r\n                position: relative;\r\n            }\r\n\r\n            .restaurant-name {\r\n                font-size: 24px;\r\n                color: #fff;\r\n                text-align: center;\r\n                margin-bottom: 20px;\r\n                position: absolute;\r\n                top: 10px;\r\n                left: 50%;\r\n                transform: translateX(-50%);\r\n                z-index: 10;\r\n                width: 100%;\r\n                font-weight: bold;\r\n            }\r\n\r\n            .food-image {\r\n                margin-top: 60px;\r\n                margin-bottom: 20px;\r\n                text-align: center;\r\n                position: relative;\r\n            }\r\n\r\n            .food-image img {\r\n                width: 100%;\r\n                height: auto;\r\n            }\r\n\r\n            .login-form {\r\n                flex: none;\r\n                width: 100%;\r\n                padding: 20px;\r\n                position: relative;\r\n            }\r\n        }\r\n\r\n    </style>\r\n</head>\r\n<body>\r\n\r\n<div class=\"login-container\">\r\n    <div class=\"restaurant-name\"><h2>Food Restaurant</h2></div>\r\n    <div class=\"food-image\">\r\n        <img src=\"images/login3_bg.png\" alt=\"Food Image\">\r\n    </div>\r\n    <div class=\"login-form\">\r\n        <h2>Bejelentkezés</h2>\r\n        <form>\r\n            <div class=\"form-group\">\r\n                <label for=\"email\">Email:</label>\r\n                <input type=\"email\" class=\"form-control\" id=\"email\" placeholder=\"felhasználó@mail.com\">\r\n            </div>\r\n            <div class=\"form-group\">\r\n                <label for=\"password\">Jelszó:</label>\r\n                <input type=\"password\" class=\"form-control\" id=\"password\" placeholder=\"jelszó\">\r\n            </div>\r\n            <div class=\"form-group text-right\">\r\n                <a href=\"forgot-password.html\" class=\"text-light\">Elfelejtetted a jelszavad?</a>\r\n            </div>\r\n            <button type=\"submit\" class=\"btn btn-signin btn-block\">Bejelentkezés</button>\r\n<!--            <div class=\"social-buttons\">-->\r\n<!--                <p>or continue with</p>-->\r\n<!--                <button type=\"button\" class=\"btn btn-outline-light\"><i class=\"fab fa-google\"></i></button>-->\r\n<!--                <button type=\"button\" class=\"btn btn-outline-light\"><i class=\"fab fa-facebook-f\"></i></button>-->\r\n<!--            </div>-->\r\n            <div class=\"form-footer\">\r\n                <p>Még nincs profilod?<a href=\"http://localhost/Web_project/registration-page.php\">&ensp;REGISZTRÁLJ</a></p>\r\n            </div>\r\n        </form>\r\n    </div>\r\n</div>\r\n\r\n<!-- Bootstrap JS, Popper.js, and jQuery -->\r\n<script src=\"https://code.jquery.com/jquery-3.5.1.slim.min.js\"></script>\r\n<script src=\"https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js\"></script>\r\n<script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js\"></script>\r\n<!-- Font Awesome for social icons -->\r\n<script src=\"https://kit.fontawesome.com/a076d05399.js\"></script>\r\n</body>\r\n</html>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/login.html b/login.html
+--- a/login.html	(revision abd72ef79fa2211c8b1ae02d1d83d7ab12253e2b)
++++ b/login.html	(date 1724847023985)
+@@ -162,7 +162,7 @@
+                 <input type="password" class="form-control" id="password" placeholder="jelszó">
+             </div>
+             <div class="form-group text-right">
+-                <a href="forgot-password.html" class="text-light">Elfelejtetted a jelszavad?</a>
++                <a href="forgot-password.php" class="text-light">Elfelejtetted a jelszavad?</a>
+             </div>
+             <button type="submit" class="btn btn-signin btn-block">Bejelentkezés</button>
+ <!--            <div class="social-buttons">-->
+diff --git a/forgot-password.html b/forgot-password.php
+rename from forgot-password.html
+rename to forgot-password.php
+diff --git a/menu.html b/menu.php
+rename from menu.html
+rename to menu.php
+diff --git a/css/style.css b/css/style.css
+new file mode 100644
+diff --git a/table-reservation.html b/table-reservation.php
+rename from table-reservation.html
+rename to table-reservation.php

@@ -1,0 +1,142 @@
+body {
+    background-color: #000;
+    background-image: url('../images/pic2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.login-container {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    max-width: 800px;
+    position: relative;
+}
+
+.restaurant-name {
+    font-size: 24px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    position: absolute;
+    top: 30px;
+    left: 25%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-weight: bold;
+}
+
+.food-image {
+    flex: 1;
+    text-align: center;
+}
+
+.food-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+.login-form {
+    flex: 1;
+    padding: 20px;
+}
+
+.login-form h2 {
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.login-form .form-control {
+    background-color: #222;
+    border: 1px solid #444;
+    color: white;
+}
+
+.btn-signin {
+    background-color: #ff4500;
+    border-color: #ff4500;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-signin:hover {
+    background-color: #ff5733;
+    border-color: #ff5733;
+}
+
+.social-buttons {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.social-buttons .btn {
+    margin: 0 5px;
+    border-radius: 50%;
+    color: white;
+}
+
+.form-footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.form-footer a {
+    color: #ff4500;
+}
+
+.alert-top {
+    position: fixed;
+    top: 0;
+    left: auto;
+    right: auto;
+    margin-top: 2rem;
+    z-index: 1050; /* Ensure the alert is above other content */
+}
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+        position: relative;
+    }
+
+    .restaurant-name {
+        font-size: 24px;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 20px;
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        width: 100%;
+        font-weight: bold;
+    }
+
+    .food-image {
+        margin-top: 60px;
+        margin-bottom: 20px;
+        text-align: center;
+        position: relative;
+    }
+
+    .food-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .login-form {
+        flex: none;
+        width: 100%;
+        padding: 20px;
+        position: relative;
+    }
+}

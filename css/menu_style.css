@@ -1,0 +1,203 @@
+body {
+    position: relative;
+    background-color: #E2BA6F;
+}
+
+.section {
+    padding: 70px 50px;
+}
+
+/*Section 1*/
+#section1{
+    background-color: #000;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: contain;
+}
+
+h1 {
+    font-size: 4em;
+    /*font-family: "Monoton", sans-serif;*/
+    font-family: "Dancing Script", cursive;
+    text-align: center;
+    background-image: url("images/pizza.gif");
+    background-repeat: no-repeat;
+    background-position: center;
+    color: transparent;
+    background-clip: text;
+    font-weight: bolder;
+}
+
+
+/*Navbar css*/
+.navbar-nav .nav-link {
+
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff;
+    border-bottom: 2px solid #ff4500;
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(5px); /* Safari */
+    transition: background-color 0.3s ease, position 0.3s ease; /* Simulás a változásokhoz */
+}
+
+/* Navbar logo */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand-name {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-left: 10px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color: #000;
+    border: none;
+    cursor: pointer;
+    border-radius: 25px;
+    color: #fff;
+}
+
+.dropbtn img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown:hover .dropbtn {
+    background-color: #ff4500;
+}
+
+/*Menu navbar */
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.navbar-links  .nav-link {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+}
+
+
+.navbar-links .nav-link.active {
+    color: #fffff0;
+}
+
+/*Foods*/
+.image-container {
+    text-align: center;
+    /*margin-bottom: 5px;*/
+}
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    display: none; /* By default, hide all images */
+}
+.image-container img.active {
+    display: block; /* Only display the active image */
+}
+.text-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/*Menu card*/
+.card-body {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-top: 0;
+    margin-top: 0;
+    transform: none;
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+    width: 100%;
+}
+
+.card-img-top {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: transform 0.3s ease-in-out;
+    width: 75%;
+    height: auto;
+    margin-top: 300px;
+}
+
+.card-body .price {
+    font-weight: bold;
+    color: #f76c6c;
+    font-size: 1.5rem;
+}
+
+.card-body .stars {
+    color: #f8b400;
+    font-size: 2rem;
+    padding: 10px 0;
+    border-bottom: 1px dotted #000;
+}
+
+/*Section 2 foods*/
+#section2{
+    background-image: radial-gradient(at top left, rgb(139, 124, 95) 0%, rgb(252, 245, 226) 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: contain;
+}
+
+.card-title {
+    color: #007bff;
+    font-family: "Anton", sans-serif;
+}
+
+.username {
+    margin-left: 15px;
+    margin-top: 5px;
+    font-weight: bolder;
+}

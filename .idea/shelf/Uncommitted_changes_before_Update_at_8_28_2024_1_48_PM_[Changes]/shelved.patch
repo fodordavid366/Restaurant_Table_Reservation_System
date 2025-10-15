@@ -1,0 +1,1304 @@
+Index: login.html
+===================================================================
+diff --git a/login.html b/login.php
+rename from login.html
+rename to login.php
+--- a/login.html	
++++ b/login.php	
+@@ -1,3 +1,7 @@
++<?php
++require_once 'config.php';
++?>
++
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+@@ -148,34 +152,75 @@
+ <div class="login-container">
+     <div class="restaurant-name"><h2>Food Restaurant</h2></div>
+     <div class="food-image">
+-        <img src="images/login3_bg.png" alt="Food Image">
++        <img src="images/pic4.jpg" alt="Food Image">
+     </div>
+     <div class="login-form">
+         <h2>Bejelentkezés</h2>
+-        <form>
++        <form action="web.php" method="post" id="loginForm">
+             <div class="form-group">
+                 <label for="email">Email:</label>
+-                <input type="email" class="form-control" id="email" placeholder="felhasználó@mail.com">
++                <input type="email" class="form-control" id="email" name="username" placeholder="felhasználó@mail.com">
+             </div>
+             <div class="form-group">
+                 <label for="password">Jelszó:</label>
+-                <input type="password" class="form-control" id="password" placeholder="jelszó">
++                <input type="password" class="form-control" id="password" name="password" placeholder="jelszó">
+             </div>
+             <div class="form-group text-right">
+-                <a href="#" class="text-light">Elfelejtetted a jelszavad?</a>
++                <a href="forgot_password.php" class="text-light">Elfelejtetted a jelszavad?</a>
+             </div>
++            <input type="hidden" name="action" value="login">
+             <button type="submit" class="btn btn-signin btn-block">Bejelentkezés</button>
+-<!--            <div class="social-buttons">-->
+-<!--                <p>or continue with</p>-->
+-<!--                <button type="button" class="btn btn-outline-light"><i class="fab fa-google"></i></button>-->
+-<!--                <button type="button" class="btn btn-outline-light"><i class="fab fa-facebook-f"></i></button>-->
+-<!--            </div>-->
++            <!--            <div class="social-buttons">-->
++            <!--                <p>or continue with</p>-->
++            <!--                <button type="button" class="btn btn-outline-light"><i class="fab fa-google"></i></button>-->
++            <!--                <button type="button" class="btn btn-outline-light"><i class="fab fa-facebook-f"></i></button>-->
++            <!--            </div>-->
+             <div class="form-footer">
+-                <p>Még nincs profilod?<a href="http://localhost/Web_project/registration_page.php">&ensp;REGISZTRÁLJ</a></p>
++                <p>Még nincs profilod?<a href="registration_page.php">&ensp;REGISZTRÁLJ</a></p>
+             </div>
+         </form>
+     </div>
++
+ </div>
++<?php
++$r = 0;
++
++if (isset($_GET["r"]) and is_numeric($_GET['r'])) {
++    $r = (int)$_GET["r"];
++
++    if (array_key_exists($r, $messages)) {
++        echo '
++                    <div class="alert alert-info alert-dismissible fade show m-3" role="alert">
++                        ' . $messages[$r] . '
++                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
++                        </button>
++                    </div>
++                    ';
++    }
++}
++?>
++<?php
++
++$l = 0;
++
++if (isset($_GET["l"]) and is_numeric($_GET['l'])) {
++    $l = (int)$_GET["l"];
++
++    if (array_key_exists($l, $messages)) {
++        echo '
++                    <div class="alert alert-info alert-dismissible fade show m-3" role="alert">
++                        ' . $messages[$l] . '
++                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
++                        </button>
++                    </div>
++                    ';
++    }
++}
++?>
++
++
++
++
+ 
+ <!-- Bootstrap JS, Popper.js, and jQuery -->
+ <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+Index: functions.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/functions.php b/functions.php
+deleted file mode 100644
+--- a/functions.php	
++++ /dev/null	
+@@ -1,1 +0,0 @@
+-<?php
+\ No newline at end of file
+Index: index.html
+===================================================================
+diff --git a/index.html b/index.php
+rename from index.html
+rename to index.php
+--- a/index.html	
++++ b/index.php	
+@@ -120,7 +120,7 @@
+             </div>
+             <form action="">
+                 <div class="d-grid gap-2 col-6 mx-auto">
+-                <button type="button" class="btn btn-default btn-lg" onclick="navigateTo('login.html')">BEJELENTKEZÉS</button>
++                <button type="button" class="btn btn-default btn-lg" onclick="navigateTo('login.php')">BEJELENTKEZÉS</button>
+                 <button type="button" class="btn btn-default btn-lg" onclick="navigateTo('')">MENÜ</button>
+                 </div>
+ 
+@@ -222,6 +222,7 @@
+         <p class="text-body">LegalAlien</p>
+     </div>
+     <!-- Copyright -->
++
+ </footer>
+ </div>
+ </body>
+Index: reset_form.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/reset_form.php b/reset_form.php
+new file mode 100644
+--- /dev/null	
++++ b/reset_form.php	
+@@ -0,0 +1,87 @@
++<?php
++require_once 'config.php';
++
++?>
++<!doctype html>
++<html lang="en">
++<head>
++    <meta charset="utf-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
++
++    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
++          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
++
++    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
++            integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
++            crossorigin="anonymous"></script>
++    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
++
++    <link href="css/style.css" rel="stylesheet">
++    <script src="js/script.js"></script>
++
++    <title>Reset password</title>
++</head>
++<body>
++<div class="container">
++    <div class="row m-2">
++        <div class="col-6 p-3">
++            <h1>Reset password</h1>
++            <form action="forget.php" method="post" id="resetForm">
++
++                <div class="pt-3 field">
++                    <label for="resetEmail" class="form-label">E-mail address</label>
++                    <input type="text" class="form-control" id="resetEmail"
++                           placeholder="Enter valid e-mail address" name="resetEmail">
++                    <small></small>
++                </div>
++
++                <div class="pt-3 field">
++                    <label for="resetPassword" class="form-label">Password <i class="bi bi-eye-slash-fill"
++                                                                                 id="passwordEye"></i></label>
++                    <input type="password" class="form-control passwordVisibiliy" name="resetPassword" id="resetPassword"
++                           placeholder="Password (min 8 characters)">
++                    <small></small>
++                    <span id="strengthDisp" class="badge displayBadge">Weak</span>
++                </div>
++
++                <div class="pt-3 field">
++                    <label for="resetPasswordConfirm" class="form-label">Password confirm</label>
++                    <input type="password" class="form-control" name="resetPasswordConfirm" id="resetPasswordConfirm"
++                           placeholder="Password again">
++                    <small></small>
++                </div>
++                <?php
++                if (isset($_GET['token'])) {
++                    $token = trim($_GET['token']);
++                }
++                ?>
++                <div class="pt-3">
++                    <input type="hidden" name="action" value="resetPassword">
++                    <input type="hidden" name="token" value="<?php echo $token ?>">
++                    <button type="submit" class="btn btn-primary">Send</button>
++                    <button type="reset" class="btn btn-primary resetButton" >Reset</button>
++                </div>
++            </form>
++
++            <?php
++            $rf = 0;
++
++            if (isset($_GET["rf"]) and is_numeric($_GET['rf'])) {
++                $rf = (int)$_GET["rf"];
++
++                if (array_key_exists($rf, $messages)) {
++                    echo '
++                    <div class="alert alert-info alert-dismissible fade show m-3" role="alert">
++                        ' . $messages[$rf] . '
++                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
++                        </button>
++                    </div>
++                    ';
++                }
++            }
++            ?>
++        </div>
++    </div>
++</div>
++</body>
++</html>
+\ No newline at end of file
+Index: functions_def.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/functions_def.php b/functions_def.php
+new file mode 100644
+--- /dev/null	
++++ b/functions_def.php	
+@@ -0,0 +1,297 @@
++<?php
++
++use PHPMailer\PHPMailer\PHPMailer;
++use PHPMailer\PHPMailer\SMTP;
++use PHPMailer\PHPMailer\Exception;
++
++require 'PHPMailer/src/Exception.php';
++require 'PHPMailer/src/PHPMailer.php';
++require 'PHPMailer/src/SMTP.php';
++require_once "config.php";
++
++$pdo = connectDatabase($dsn, $pdoOptions);
++$GLOBALS['pdo'] = $pdo;
++//$GLOBALS['pdo'] = connectDatabase($dsn, $pdoOptions);
++
++/** Function tries to connect to database using PDO
++ * @param string $dsn
++ * @param array $pdoOptions
++ * @return PDO
++ */
++function connectDatabase(string $dsn, array $pdoOptions): PDO
++{
++
++    try {
++        $pdo = new PDO($dsn, PARAMS['USER'], PARAMS['PASS'], $pdoOptions);
++    } catch (\PDOException $e) {
++        var_dump($e->getCode());
++        throw new \PDOException($e->getMessage());
++    }
++
++    return $pdo;
++}
++
++
++/**
++ * Function redirects user to given url
++ *
++ * @param string $url
++ */
++function redirection($url)
++{
++    header("Location:$url");
++    exit();
++}
++
++
++/**
++ * Function checks that login parameters exists in users_web table
++ *
++ * @param string $email
++ * @param string $enteredPassword
++ * @return array
++ */
++function checkUserLogin(string $email, string $enteredPassword): array
++{
++    $sql = "SELECT user_id, password FROM users WHERE email=:email AND active=1 AND is_banned = 0 LIMIT 0,1";
++    $stmt = $GLOBALS['pdo']->prepare($sql);
++    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
++
++    $data = [];
++    $stmt->execute();
++    $result = $stmt->fetch(PDO::FETCH_ASSOC);
++
++    if ($stmt->rowCount() > 0) {
++
++        $registeredPassword = $result['password'];
++
++        if (password_verify($enteredPassword, $registeredPassword)) {
++            $data['id_user'] = $result['user_id'];
++        }
++    }
++
++    return $data;
++}
++
++
++/**
++ * Function checks that email exists in users table
++ * @param PDO $pdo
++ * @param string $email
++ * @return bool
++ */
++function existsUser(PDO $pdo, string $email): bool
++{
++
++    $sql = "SELECT user_id FROM users WHERE email=:email AND (registration_expires>now() OR active ='1') LIMIT 0,1";
++    $stmt = $pdo->prepare($sql);
++    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
++    $stmt->execute();
++    $stmt->fetch(PDO::FETCH_ASSOC);
++
++    if ($stmt->rowCount() > 0) {
++        return true;
++    } else {
++        return false;
++    }
++}
++
++
++/**Function registers user and returns id of created user
++ * @param PDO $pdo
++ * @param string $password
++ * @param string $firstname
++ * @param string $lastname
++ * @param string $email
++ * @param string $token
++ * @return int
++ */
++function registerUser(PDO $pdo, string $password, string $firstname, string $lastname, string $email, string $token, string $phone_number, string $birth_date): int
++{
++
++    $passwordHashed = password_hash($password, PASSWORD_BCRYPT);
++
++    $sql = "INSERT INTO users(password,first_name,last_name,email,registration_token, registration_expires,active,phone_number,birth_date)
++            VALUES (:passwordHashed,:firstname,:lastname,:email,:token,DATE_ADD(now(),INTERVAL 1 DAY),0,:phone_number,:birth_date)";
++    $stmt = $pdo->prepare($sql);
++    $stmt->bindParam(':passwordHashed', $passwordHashed, PDO::PARAM_STR);
++    $stmt->bindParam(':firstname', $firstname, PDO::PARAM_STR);
++    $stmt->bindParam(':lastname', $lastname, PDO::PARAM_STR);
++    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
++    $stmt->bindParam(':token', $token, PDO::PARAM_STR);
++    $stmt->bindParam(':phone_number', $phone_number, PDO::PARAM_STR);
++    $stmt->bindParam(':birth_date', $birth_date, PDO::PARAM_STR);
++    $stmt->execute();
++
++    // http://dev.mysql.com/doc/refman/5.6/en/date-and-time-functions.html
++
++    return $pdo->lastInsertId();
++
++}
++
++
++/** Function creates random token for given length in bytes
++ * @param int $length
++ * @return string|null
++ */
++function createToken(int $length): ?string
++{
++    try {
++        return bin2hex(random_bytes($length));
++    } catch (\Exception $e) {
++        // c:xampp/apache/logs/
++        error_log("****************************************");
++        error_log($e->getMessage());
++        error_log("file:" . $e->getFile() . " line:" . $e->getLine());
++        return null;
++    }
++}
++
++/**
++ * Function creates code with given length and returns it
++ *
++ * @param $length
++ * @return string
++ */
++function createCode($length): string
++{
++    $down = 97;
++    $up = 122;
++    $i = 0;
++    $code = "";
++
++    /*
++      48-57  = 0 - 9
++      65-90  = A - Z
++      97-122 = a - z
++    */
++
++    $div = mt_rand(3, 9); // 3
++
++    while ($i < $length) {
++        if ($i % $div == 0)
++            $character = strtoupper(chr(mt_rand($down, $up)));
++        else
++            $character = chr(mt_rand($down, $up)); // mt_rand(97,122) chr(98)
++        $code .= $character; // $code = $code.$character; //
++        $i++;
++    }
++    return $code;
++}
++
++
++/** Function tries to send email with activation code
++ * @param PDO $pdo
++ * @param string $email
++ * @param array $emailData
++ * @param string $body
++ * @param int $id_user
++ * @return void
++ */
++function sendEmail(PDO $pdo, string $email, array $emailData, string $body, int $id_user): void
++{
++
++    $phpmailer = new PHPMailer(true);
++
++    try {
++
++        $phpmailer->isSMTP();
++        $phpmailer->Host = 'la.stud.vts.su.ac.rs';
++        $phpmailer->SMTPAuth = true;
++        $phpmailer->Port = 587;
++        //$phpmailer->Username = '---'; // your username on mailtrap
++        //$phpmailer->Password = '---'; // your password on mailtrap
++
++
++        $phpmailer->Username = 'la';
++        $phpmailer->Password = 'VE0NR6VERtPj6P9';
++        $phpmailer->setFrom('la@la.stud.vts.su.ac.rs', 'LegalAlien');
++        $phpmailer->addAddress("$email");
++
++        $phpmailer->isHTML(true);
++        $phpmailer->Subject = $emailData['subject'];
++        $phpmailer->Body = $body;
++        $phpmailer->AltBody = $emailData['altBody'];
++
++        $phpmailer->send();
++    } catch (Exception $e) {
++        $message = "Message could not be sent. Mailer Error: {$phpmailer->ErrorInfo}";
++        addEmailFailure($pdo, $id_user, $message);
++    }
++
++}
++
++
++/**
++ * @param PDO $pdo
++ * @param string $email
++ * @return bool
++ * @throws Exception
++ */
++function sendForgetPasswordToken(PDO $pdo, string $email): bool
++{
++    $token = createToken(20);
++
++    return true;
++}
++
++
++/** Function inserts data in database for e-mail sending failure
++ * @param PDO $pdo
++ * @param int $id_user
++ * @param string $message
++ * @return void
++ */
++
++function addEmailFailure(PDO $pdo, int $id_user, string $message): void
++{
++    $sql = "INSERT INTO user_email_failures (id_user, message, date_time_added)
++            VALUES (:id_user,:message, now())";
++    $stmt = $pdo->prepare($sql);
++    $stmt->bindParam(':id_user', $id_user, PDO::PARAM_INT);
++    $stmt->bindParam(':message', $message, PDO::PARAM_STR);
++    $stmt->execute();
++
++}
++
++
++/**
++ * Function returns user data for given field and given value
++ * @param PDO $pdo
++ * @param string $data
++ * @param string $field
++ * @param mixed $value
++ * @return mixed
++ */
++function getUserData(PDO $pdo, string $data, string $field, string $value): string
++{
++    $sql = "SELECT $data as data FROM users WHERE $field=:value LIMIT 0,1";
++    $stmt = $pdo->prepare($sql);
++    $stmt->bindParam(':value', $value, PDO::PARAM_STR);
++    $stmt->execute();
++    $result = $stmt->fetch(PDO::FETCH_ASSOC);
++
++    $data = '';
++
++    if ($stmt->rowCount() > 0) {
++        $data = $result['data'];
++    }
++
++    return $data;
++}
++
++/**
++ * Function sets the forgotten token
++ * @param PDO $pdo
++ * @param string $email
++ * @param string $token
++ * @return void
++ */
++function setForgottenToken(PDO $pdo, string $email, string $token): void
++{
++    $sql = "UPDATE users SET forgotten_password_token = :token, forgotten_password_expires = DATE_ADD(now(),INTERVAL 6 HOUR) WHERE email = :email";
++    $stmt = $pdo->prepare($sql);
++    $stmt->bindParam(':token', $token, PDO::PARAM_STR);
++    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
++    $stmt->execute();
++}
+\ No newline at end of file
+Index: reset_form_message.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/reset_form_message.php b/reset_form_message.php
+new file mode 100644
+--- /dev/null	
++++ b/reset_form_message.php	
+@@ -0,0 +1,41 @@
++<!doctype html>
++<html lang="en">
++<head>
++    <meta charset="utf-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
++
++    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
++          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
++
++    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
++            integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
++            crossorigin="anonymous"></script>
++    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
++
++    <link href="css/style.css" rel="stylesheet">
++    <script src="js/script.js"></script>
++
++    <title>Reset password</title>
++</head>
++<body>
++
++<div class="container mt-3">
++    <h2>Reset password</h2>
++    <div class="mt-4 p-5 bg-primary text-white rounded">
++
++        <?php
++        include_once 'config.php';
++        $rf = 0;
++
++        if (isset($_GET["rf"]) and is_numeric($_GET['rf'])) {
++            $rf = (int)$_GET["rf"];
++
++            if (array_key_exists($rf, $messages)) {
++                echo '<p>'.$messages[$rf].'</p>';
++            }
++        }
++        ?>
++    </div>
++</div>
++</body>
++</html>
+\ No newline at end of file
+Index: logout.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/logout.php b/logout.php
+new file mode 100644
+--- /dev/null	
++++ b/logout.php	
+@@ -0,0 +1,16 @@
++<?php
++session_start();
++$_SESSION = [];
++
++if (ini_get("session.use_cookies")) {
++    $params = session_get_cookie_params();
++    setcookie(session_name(), '', time() - 42000,
++        $params["path"], $params["domain"],
++        $params["secure"], $params["httponly"]
++    );
++}
++
++session_destroy();
++
++header("Location:index.php?l=5");
++exit();
+\ No newline at end of file
+Index: active.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/active.php b/active.php
+new file mode 100644
+--- /dev/null	
++++ b/active.php	
+@@ -0,0 +1,27 @@
++<?php
++require_once "config.php";
++require_once "functions_def.php";
++
++if (isset($_GET['token'])) {
++    $token = trim($_GET['token']);
++}
++
++if (!empty($token) and strlen($token) === 40) {
++
++    $sql = "UPDATE users SET active = 1, registration_token = '', registration_expires = ''
++            WHERE binary registration_token = :token AND registration_expires>now()";
++
++    $stmt = $pdo->prepare($sql);
++
++    $stmt->bindParam(':token', $token, PDO::PARAM_STR);
++    $stmt->execute();
++
++
++    if ($stmt->rowCount() > 0) {
++        redirection('login.php?r=6');
++    } else {
++        redirection('login.php?r=12');
++    }
++} else {
++    redirection('index.php?r=0');
++}
+\ No newline at end of file
+Index: web.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/web.php b/web.php
+new file mode 100644
+--- /dev/null	
++++ b/web.php	
+@@ -0,0 +1,163 @@
++<?php
++session_start();
++require_once "config.php";
++require_once "functions_def.php";
++
++$password = "";
++$passwordConfirm = "";
++$firstname = "";
++$lastname = "";
++$email = "";
++$action = "";
++$phone_number = "";
++$birth_date = "";
++
++$referer = $_SERVER['HTTP_REFERER'];
++
++$action = $_POST["action"];
++
++if ($action != "" and in_array($action, $actions) and strpos($referer, SITE) !== false ) {
++
++
++    switch ($action) {
++        case "login":
++
++            $username = trim($_POST["username"]);
++            $password = trim($_POST["password"]);
++
++            if (!empty($username) and !empty($password)) {
++                $data = checkUserLogin($username, $password);
++
++                if ($data and is_int($data['id_user'])) {
++                    $_SESSION['username'] = $username;
++                    $_SESSION['id_user'] = $data['id_user'];
++                    redirection('index.php');
++                } else {
++                    redirection('login.php?l=1');
++                }
++
++            } else {
++                redirection('login.php?l=1');
++            }
++            break;
++
++
++        case "register" :
++
++            if (isset($_POST['first_name'])) {
++                $firstname = trim($_POST["first_name"]);
++            }
++
++            if (isset($_POST['last_name'])) {
++                $lastname = trim($_POST["last_name"]);
++            }
++
++            if (isset($_POST['password'])) {
++                $password = trim($_POST["password"]);
++            }
++
++            if (isset($_POST['passwordConfirm'])) {
++                $passwordConfirm = trim($_POST["passwordConfirm"]);
++            }
++
++            if (isset($_POST['email'])) {
++                $email = trim($_POST["email"]);
++            }
++
++            if (isset($_POST['phone_number'])) {
++                $phone_number = trim($_POST["phone_number"]);
++            }
++            if (isset($_POST['birth_date'])) {
++                $birth_date = trim($_POST["birth_date"]);
++            }
++
++            if (empty($firstname)) {
++                redirection('registration_page.php?r=4');
++            }
++
++            if (empty($lastname)) {
++                redirection('registration_page.php?r=4');
++            }
++
++            if (empty($password)) {
++                redirection('registration_page.php?r=9');
++            }
++
++            if (!preg_match("#.*^(?=.{8,20})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).*$#", $password)) {
++                redirection('registration_page.php?l=10');
++            }
++
++            if (empty($passwordConfirm)) {
++                redirection('registration_page.php?r=9');
++            }
++
++            if ($password !== $passwordConfirm) {
++                redirection('registration_page.php?r=7');
++            }
++
++            if (empty($email) or !filter_var($email, FILTER_VALIDATE_EMAIL)) {
++                redirection('registration_page.php?r=8');
++            }
++
++            if (empty($phone_number)) {
++                redirection('registration_page.php?r=4');
++            }
++
++            if (empty($birth_date)) {
++                redirection('registration_page.php?r=4');
++            }
++
++            if (!existsUser($pdo, $email)) {
++                $token = createToken(20);
++                if ($token) {
++                    $id_user = registerUser($pdo, $password, $firstname, $lastname, $email, $token, $phone_number, $birth_date);
++                    try {
++                        $body = "Your username is $email. To activate your account click on the <a href=" . SITE . "active.php?token=$token>link</a>";
++                        sendEmail($pdo, $email, $emailMessages['register'], $body, $id_user);
++                        redirection("registration_page.php?r=3");
++                    } catch (Exception $e) {
++                        error_log("****************************************");
++                        error_log($e->getMessage());
++                        error_log("file:" . $e->getFile() . " line:" . $e->getLine());
++                        redirection("registration_page.php?r=11");
++                    }
++                }
++            } else {
++                redirection('registration_page.php?r=2');
++            }
++
++            break;
++
++        case "forget" :
++            $email = trim($_POST["email"]);
++            if (!empty($email) and getUserData($pdo, 'user_id', 'email', $email)) {
++                $token = createToken(20);
++                if ($token) {
++                    setForgottenToken($pdo, $email, $token);
++                    $id_user = getUserData($pdo, 'user_id', 'email', $email);
++                    try {
++                        $body = "To start the process of changing password, visit <a href=" . SITE . "forget.php?token=$token>link</a>.";
++                        sendEmail($pdo, $email, $emailMessages['forget'], $body, $id_user);
++                        redirection('login.php?f=13');
++                    } catch (Exception $e) {
++                        error_log("****************************************");
++                        error_log($e->getMessage());
++                        error_log("file:" . $e->getFile() . " line:" . $e->getLine());
++                        redirection("login.php?f=11");
++                    }
++                } else {
++                    redirection('login.php?f=14');
++                }
++            } else {
++                redirection('login.php?f=13');
++            }
++            break;
++
++        default:
++            redirection('index.php?l=0');
++            break;
++    }
++
++} else {
++    redirection('index.php?l=0');
++}
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"14ad345a-1f52-4b77-bf02-b785d24c0685\" name=\"Changes\" comment=\"git test\">\r\n      <change beforePath=\"$PROJECT_DIR$/functions.php\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/functions.php\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"ComposerSettings\">\r\n    <execution />\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"HTML File\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitLabMergeRequestFiltersHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPENED&quot;,\r\n    &quot;assignee&quot;: {\r\n      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,\r\n      &quot;username&quot;: &quot;davidfodor366&quot;,\r\n      &quot;fullname&quot;: &quot;David Fodor&quot;\r\n    }\r\n  }\r\n}</component>\r\n  <component name=\"GitLabMergeRequestsSettings\"><![CDATA[{\r\n  \"selectedUrlAndAccountId\": {\r\n    \"first\": \"https://gitlab.com/davidfodor366/webprogramozas-projekt.git\",\r\n    \"second\": \"a466d064-fbb7-416d-a7c2-cdc022e8fc27\"\r\n  }\r\n}]]></component>\r\n  <component name=\"MarkdownSettingsMigration\">\r\n    <option name=\"stateVersion\" value=\"1\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 4\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2kvNF25F62K9RQLoIZKKVa5eoyA\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"DefaultHtmlFileTemplate\": \"HTML File\",\r\n    \"RunOnceActivity.OpenProjectViewOnStart\": \"true\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"WebServerToolWindowFactoryState\": \"false\",\r\n    \"git-widget-placeholder\": \"main\",\r\n    \"last_opened_file_path\": \"C:/xampp/htdocs/webprogramozas-projekt\",\r\n    \"node.js.detected.package.eslint\": \"true\",\r\n    \"node.js.detected.package.tslint\": \"true\",\r\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\r\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\r\n    \"nodejs_package_manager_path\": \"npm\",\r\n    \"settings.editor.selected.configurable\": \"vcs.Git\",\r\n    \"vue.rearranger.settings.migration\": \"true\"\r\n  },\r\n  \"keyToStringList\": {\r\n    \"GitStage.ChangesTree.GroupingKeys\": [\r\n      \"directory\",\r\n      \"module\",\r\n      \"repository\"\r\n    ]\r\n  }\r\n}]]></component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-php-predefined-ba97393d7c68-6f8e3395a2b4-com.jetbrains.php.sharedIndexes-PS-233.14475.35\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"14ad345a-1f52-4b77-bf02-b785d24c0685\" name=\"Changes\" comment=\"\" />\r\n      <created>1724159982364</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1724159982364</updated>\r\n      <workItem from=\"1724159983403\" duration=\"2750000\" />\r\n      <workItem from=\"1724169673442\" duration=\"14033000\" />\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"git test\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724161972627</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724161972627</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00002\" summary=\"new design\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724190525155</created>\r\n      <option name=\"number\" value=\"00002\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724190525157</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00003\" summary=\"new design\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724190547323</created>\r\n      <option name=\"number\" value=\"00003\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724190547323</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00004\" summary=\"new page\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1724240854001</created>\r\n      <option name=\"number\" value=\"00004\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1724240854002</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"5\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"git test\" />\r\n    <MESSAGE value=\"new design\" />\r\n    <MESSAGE value=\"new page\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"new page\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	
++++ b/.idea/workspace.xml	
+@@ -5,22 +5,28 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="14ad345a-1f52-4b77-bf02-b785d24c0685" name="Changes" comment="git test">
+-      <change beforePath="$PROJECT_DIR$/functions.php" beforeDir="false" afterPath="$PROJECT_DIR$/functions.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/active.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/forget.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/functions_def.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/logout.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/reset_form.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/reset_form_message.php" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/web.php" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/forgot_password.html" beforeDir="false" afterPath="$PROJECT_DIR$/forgot_password.php" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/functions.php" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/login.php" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/registration_page.php" beforeDir="false" afterPath="$PROJECT_DIR$/registration_page.php" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+     <option name="LAST_RESOLUTION" value="IGNORE" />
+   </component>
+-  <component name="ComposerSettings">
++  <component name="ComposerSettings" synchronizationState="SYNCHRONIZE">
++    <pharConfigPath>$PROJECT_DIR$/PHPMailer/composer.json</pharConfigPath>
+     <execution />
+-  </component>
+-  <component name="FileTemplateManagerImpl">
+-    <option name="RECENT_TEMPLATES">
+-      <list>
+-        <option value="HTML File" />
+-      </list>
+-    </option>
+   </component>
+   <component name="Git.Settings">
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+@@ -35,12 +41,12 @@
+     }
+   }
+ }</component>
+-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
+-  "selectedUrlAndAccountId": {
+-    "first": "https://gitlab.com/davidfodor366/webprogramozas-projekt.git",
+-    "second": "a466d064-fbb7-416d-a7c2-cdc022e8fc27"
+-  }
+-}]]></component>
++  <component name="GitLabMergeRequestsSettings">{
++  &quot;selectedUrlAndAccountId&quot;: {
++    &quot;first&quot;: &quot;git@gitlab.com:davidfodor366/webprogramozas-projekt.git&quot;,
++    &quot;second&quot;: &quot;a55a087f-e58b-4d7c-b786-800babab162f&quot;
++  }
++}</component>
+   <component name="MarkdownSettingsMigration">
+     <option name="stateVersion" value="1" />
+   </component>
+@@ -53,36 +59,26 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent"><![CDATA[{
+-  "keyToString": {
+-    "DefaultHtmlFileTemplate": "HTML File",
+-    "RunOnceActivity.OpenProjectViewOnStart": "true",
+-    "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "WebServerToolWindowFactoryState": "false",
+-    "git-widget-placeholder": "main",
+-    "last_opened_file_path": "C:/xampp/htdocs/webprogramozas-projekt",
+-    "node.js.detected.package.eslint": "true",
+-    "node.js.detected.package.tslint": "true",
+-    "node.js.selected.package.eslint": "(autodetect)",
+-    "node.js.selected.package.tslint": "(autodetect)",
+-    "nodejs_package_manager_path": "npm",
+-    "settings.editor.selected.configurable": "vcs.Git",
+-    "vue.rearranger.settings.migration": "true"
+-  },
+-  "keyToStringList": {
+-    "GitStage.ChangesTree.GroupingKeys": [
+-      "directory",
+-      "module",
+-      "repository"
+-    ]
++  <component name="PropertiesComponent">{
++  &quot;keyToString&quot;: {
++    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
++    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
++    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
++    &quot;last_opened_file_path&quot;: &quot;C:/xampp/htdocs/register&quot;,
++    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
++    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
++    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
++    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
++    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
++    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
++    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+   }
+-}]]></component>
+-  <component name="SharedIndexes">
+-    <attachedChunks>
+-      <set>
+-        <option value="bundled-php-predefined-ba97393d7c68-6f8e3395a2b4-com.jetbrains.php.sharedIndexes-PS-233.14475.35" />
+-      </set>
+-    </attachedChunks>
++}</component>
++  <component name="RecentsManager">
++    <key name="MoveFile.RECENT_KEYS">
++      <recent name="C:\xampp\htdocs\webprogramozas-projekt" />
++    </key>
+   </component>
+   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+   <component name="TaskManager">
+@@ -92,8 +88,11 @@
+       <option name="number" value="Default" />
+       <option name="presentableId" value="Default" />
+       <updated>1724159982364</updated>
+-      <workItem from="1724159983403" duration="2750000" />
+-      <workItem from="1724169673442" duration="14033000" />
++      <workItem from="1724159983403" duration="4221000" />
++      <workItem from="1724176306569" duration="827000" />
++      <workItem from="1724181450452" duration="6901000" />
++      <workItem from="1724229813204" duration="11995000" />
++      <workItem from="1724340481651" duration="1155000" />
+     </task>
+     <task id="LOCAL-00001" summary="git test">
+       <option name="closed" value="true" />
+@@ -103,31 +102,23 @@
+       <option name="project" value="LOCAL" />
+       <updated>1724161972627</updated>
+     </task>
+-    <task id="LOCAL-00002" summary="new design">
++    <task id="LOCAL-00002" summary="git test">
+       <option name="closed" value="true" />
+-      <created>1724190525155</created>
++      <created>1724166658718</created>
+       <option name="number" value="00002" />
+       <option name="presentableId" value="LOCAL-00002" />
+       <option name="project" value="LOCAL" />
+-      <updated>1724190525157</updated>
++      <updated>1724166658718</updated>
+     </task>
+-    <task id="LOCAL-00003" summary="new design">
++    <task id="LOCAL-00003" summary="git test">
+       <option name="closed" value="true" />
+-      <created>1724190547323</created>
++      <created>1724166668275</created>
+       <option name="number" value="00003" />
+       <option name="presentableId" value="LOCAL-00003" />
+       <option name="project" value="LOCAL" />
+-      <updated>1724190547323</updated>
++      <updated>1724166668275</updated>
+     </task>
+-    <task id="LOCAL-00004" summary="new page">
+-      <option name="closed" value="true" />
+-      <created>1724240854001</created>
+-      <option name="number" value="00004" />
+-      <option name="presentableId" value="LOCAL-00004" />
+-      <option name="project" value="LOCAL" />
+-      <updated>1724240854002</updated>
+-    </task>
+-    <option name="localTasksCounter" value="5" />
++    <option name="localTasksCounter" value="4" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -135,8 +126,6 @@
+   </component>
+   <component name="VcsManagerConfiguration">
+     <MESSAGE value="git test" />
+-    <MESSAGE value="new design" />
+-    <MESSAGE value="new page" />
+-    <option name="LAST_COMMIT_MESSAGE" value="new page" />
++    <option name="LAST_COMMIT_MESSAGE" value="git test" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: forget.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/forget.php b/forget.php
+new file mode 100644
+--- /dev/null	
++++ b/forget.php	
+@@ -0,0 +1,97 @@
++<?php
++require_once "config.php";
++require_once "functions_def.php";
++// https://www.php.net/manual/en/reserved.variables.request
++
++if (isset($_GET['token'])) {
++    $token = trim($_GET['token']);
++}
++
++if (isset($_POST['token'])) {
++    $token = trim($_POST['token']);
++}
++
++$method = strtolower(filter_input(INPUT_SERVER, 'REQUEST_METHOD', FILTER_SANITIZE_ENCODED));
++
++switch ($method) {
++    case "get":
++        if (!empty($token) and strlen($token) === 40) {
++
++            $sql = "SELECT user_id FROM users 
++            WHERE binary forgotten_password_token = :token AND forgotten_password_expires>now() AND active= 1";
++
++            $stmt = $pdo->prepare($sql);
++
++            $stmt->bindParam(':token', $token, PDO::PARAM_STR);
++            $stmt->execute();
++
++            if ($stmt->rowCount() > 0) {
++                include_once "reset_form.php";
++            } else {
++                redirection('reset_form_message.php?rf=15');
++            }
++        } else {
++            redirection('reset_form_message.php?rf=0');
++        }
++        break;
++
++    case "post":
++        if (!empty($token) and strlen($token) === 40) {
++
++            if (isset($_POST['resetEmail'])) {
++                $resetEmail = trim($_POST["resetEmail"]);
++            }
++
++            if (isset($_POST['resetPassword'])) {
++                $resetPassword = trim($_POST["resetPassword"]);
++            }
++
++            if (isset($_POST['resetPasswordConfirm'])) {
++                $resetPasswordConfirm = trim($_POST["resetPasswordConfirm"]);
++            }
++
++            if (empty($resetEmail)) {
++                redirection('reset_form.php?rf=8');
++            }
++
++            if (empty($resetPassword)) {
++                redirection('reset_form.php?rf=9');
++            }
++
++            if (!preg_match("#.*^(?=.{8,20})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).*$#", $resetPassword)) {
++                redirection('reset_form.php?rf=10');
++            }
++
++            if (empty($resetPasswordConfirm)) {
++                redirection('reset_form.php?rf=9');
++            }
++
++            if ($resetPassword !== $resetPasswordConfirm) {
++                redirection('reset_form.php?rf=7');
++            }
++
++            $passwordHashed = password_hash($resetPassword, PASSWORD_DEFAULT);
++
++            $sql = "UPDATE users SET forgotten_password_token = '', forgotten_password_expires = '', password = :resetPassword
++            WHERE binary forgotten_password_token = :token AND forgotten_password_expires>now() AND active = 1 AND email = :email";
++
++            $stmt = $pdo->prepare($sql);
++            $stmt->bindParam(':resetPassword', $passwordHashed, PDO::PARAM_STR);
++            $stmt->bindParam(':token', $token, PDO::PARAM_STR);
++            $stmt->bindParam(':email', $resetEmail, PDO::PARAM_STR);
++            $stmt->execute();
++
++            if ($stmt->rowCount() > 0) {
++                redirection('reset_form_message.php?rf=16');
++
++            } else {
++                redirection('reset_form_message.php?rf=15');
++            }
++        } else {
++            redirection('reset_form_message.php?rf=0');
++        }
++        break;
++}
++
++
++
+Index: registration_page.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Regisztráció</title>\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css\">\r\n    <script src=\"js/script.js\"></script>\r\n    <style>\r\n        body {\r\n            background-image: url('images/registration_bg.jpg');\r\n            background-size: cover;\r\n            background-position: center;\r\n            background-repeat: no-repeat;\r\n            min-height: 100vh;\r\n            display: flex;\r\n            justify-content: center;\r\n            align-items: center;\r\n        }\r\n\r\n\r\n        .registration-form {\r\n            background-color: rgba(0, 0, 0, 0.8);\r\n            padding: 30px;\r\n            border-radius: 10px;\r\n            color: white;\r\n        }\r\n\r\n\r\n        .btn-signin {\r\n            background-color: #ff4500;\r\n            border-color: #ff4500;\r\n            color: white;\r\n            font-weight: bold;\r\n        }\r\n\r\n        .btn-signin:hover {\r\n            background-color: #ff5733;\r\n            border-color: #ff5733;\r\n        }\r\n\r\n        h1 {\r\n            text-align: center;\r\n            margin-bottom: 20px;\r\n            font-size: 1.75rem;\r\n        }\r\n    </style>\r\n</head>\r\n<body>\r\n<header class=\"bg-dark text-light py-3\">\r\n<!--    <div class=\"container d-flex justify-content-center align-items-center\">-->\r\n\r\n<!--        <nav>-->\r\n<!--            <a href=\"#\" class=\"text-warning me-3\">Home</a>-->\r\n<!--            <a href=\"#\" class=\"text-warning\">Login</a>-->\r\n<!--        </nav>-->\r\n<!--    </div>-->\r\n</header>\r\n\r\n<main class=\"container mt-5\">\r\n\r\n    <!-- felhasználó Form -->\r\n    <form id=\"customer-form\" class=\"registration-form border p-4 rounded shadow mx-auto\" style=\"max-width: 500px;\">\r\n        <h1 class=\"h3 mb-0\">Regisztráció</h1>\r\n    <div class=\"mb-3\">\r\n            <label for=\"last_name\" class=\"form-label\">Vezetéknév</label>\r\n            <input type=\"text\" class=\"form-control\" id=\"last_name\" placeholder=\"vezetéknév\">\r\n        </div>\r\n        <div class=\"mb-3\">\r\n            <div class=\"mb-3\">\r\n                <label for=\"first_name\" class=\"form-label\">Keresztnév</label>\r\n                <input type=\"text\" class=\"form-control\" id=\"first_name\" placeholder=\"keresztnév\">\r\n            </div>\r\n            <label for=\"email\" class=\"form-label\">Email</label>\r\n            <input type=\"email\" class=\"form-control\" id=\"email\" placeholder=\"felhasználó@mail.com\">\r\n        </div>\r\n        <div class=\"mb-3\">\r\n            <label for=\"password\" class=\"form-label\">Jelszó <i class=\"bi bi-eye-slash-fill\"\r\n                                                              id=\"passwordEye\"></i></label>\r\n            <input type=\"password\" class=\"form-control passwordVisibiliy\" id=\"password\" placeholder=\"jelszó (min 8 karakter)\">\r\n\r\n            <span id=\"strengthDisp\" class=\"badge displayBadge\"></span>\r\n        </div>\r\n\r\n        <div class=\"mb-3\">\r\n            <label for=\"registerPasswordConfirm\" class=\"form-label\">Jelszó megerősítés</label>\r\n            <input type=\"password\" class=\"form-control\" name=\"passwordConfirm\" id=\"registerPasswordConfirm\"\r\n                   placeholder=\"jelszó megerősítés\">\r\n            <small></small>\r\n        </div>\r\n        <div class=\"mb-3\">\r\n            <label for=\"phone_number\" class=\"form-label\">Telefonszám</label>\r\n            <input type=\"text\" class=\"form-control\" id=\"phone_number\" placeholder=\"+381 657997321\">\r\n        </div>\r\n        <div class=\"mb-3\">\r\n            <label for=\"birth_date\" class=\"form-label\">Születésnap</label>\r\n            <input type=\"date\" class=\"form-control\" id=\"birth_date\">\r\n        </div>\r\n\r\n        <div class=\"mb-3\">\r\n        <button type=\"submit\" class=\"btn btn-signin btn-block w-100\">Regisztráció</button>\r\n        </div>\r\n        <button type=\"reset\" class=\"btn btn-signin btn-block w-100 resetButton\">Törlés</button>\r\n    </form>\r\n\r\n\r\n</main>\r\n\r\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\"></script>\r\n\r\n</body>\r\n</html>\r\n
+===================================================================
+diff --git a/registration_page.php b/registration_page.php
+--- a/registration_page.php	
++++ b/registration_page.php	
+@@ -1,3 +1,6 @@
++<?php
++require_once 'config.php';
++?>
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+@@ -8,26 +11,6 @@
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+     <script src="js/script.js"></script>
+     <style>
+-        body {
+-            background-image: url('images/registration_bg.jpg');
+-            background-size: cover;
+-            background-position: center;
+-            background-repeat: no-repeat;
+-            min-height: 100vh;
+-            display: flex;
+-            justify-content: center;
+-            align-items: center;
+-        }
+-
+-
+-        .registration-form {
+-            background-color: rgba(0, 0, 0, 0.8);
+-            padding: 30px;
+-            border-radius: 10px;
+-            color: white;
+-        }
+-
+-
+         .btn-signin {
+             background-color: #ff4500;
+             border-color: #ff4500;
+@@ -39,48 +22,58 @@
+             background-color: #ff5733;
+             border-color: #ff5733;
+         }
+-
+-        h1 {
+-            text-align: center;
+-            margin-bottom: 20px;
+-            font-size: 1.75rem;
+-        }
+     </style>
+ </head>
+ <body>
+ <header class="bg-dark text-light py-3">
+-<!--    <div class="container d-flex justify-content-center align-items-center">-->
+-
++    <div class="container d-flex justify-content-center align-items-center">
++        <h1 class="h3 mb-0">Regisztráció</h1>
+ <!--        <nav>-->
+ <!--            <a href="#" class="text-warning me-3">Home</a>-->
+ <!--            <a href="#" class="text-warning">Login</a>-->
+ <!--        </nav>-->
+-<!--    </div>-->
++    </div>
+ </header>
+ 
+ <main class="container mt-5">
++    <?php
++    $r = 0;
+ 
++    if (isset($_GET["r"]) and is_numeric($_GET['r'])) {
++        $r = (int)$_GET["r"];
++
++        if (array_key_exists($r, $messages)) {
++            echo '
++                    <div class="alert alert-info alert-dismissible fade show m-3" role="alert">
++                        ' . $messages[$r] . '
++                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
++                        </button>
++                    </div>
++                    ';
++        }
++    }
++    ?>
+     <!-- felhasználó Form -->
+-    <form id="customer-form" class="registration-form border p-4 rounded shadow mx-auto" style="max-width: 500px;">
+-        <h1 class="h3 mb-0">Regisztráció</h1>
++    <form id="customer-form" action="web.php" method="post" class="border p-4 rounded shadow mx-auto" style="max-width: 500px;">
++
+     <div class="mb-3">
+             <label for="last_name" class="form-label">Vezetéknév</label>
+-            <input type="text" class="form-control" id="last_name" placeholder="vezetéknév">
++            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="vezetéknév">
+         </div>
+         <div class="mb-3">
+             <div class="mb-3">
+                 <label for="first_name" class="form-label">Keresztnév</label>
+-                <input type="text" class="form-control" id="first_name" placeholder="keresztnév">
++                <input type="text" class="form-control" id="first_name" name="first_name" placeholder="keresztnév">
+             </div>
+             <label for="email" class="form-label">Email</label>
+-            <input type="email" class="form-control" id="email" placeholder="felhasználó@mail.com">
++            <input type="email" class="form-control" id="email" name="email" placeholder="felhasználó@mail.com">
+         </div>
+         <div class="mb-3">
+             <label for="password" class="form-label">Jelszó <i class="bi bi-eye-slash-fill"
+                                                               id="passwordEye"></i></label>
+-            <input type="password" class="form-control passwordVisibiliy" id="password" placeholder="jelszó (min 8 karakter)">
++            <input type="password" class="form-control passwordVisibiliy" id="password" name="password" placeholder="jelszó (min 8 karakter)">
+ 
+-            <span id="strengthDisp" class="badge displayBadge"></span>
++            <span id="strengthDisp" class="badge displayBadge">gyenge</span>
+         </div>
+ 
+         <div class="mb-3">
+@@ -91,17 +84,20 @@
+         </div>
+         <div class="mb-3">
+             <label for="phone_number" class="form-label">Telefonszám</label>
+-            <input type="text" class="form-control" id="phone_number" placeholder="+381 657997321">
++            <input type="text" class="form-control" id="phone_number" name="phone_number" placeholder="+381 657997321">
+         </div>
+         <div class="mb-3">
+             <label for="birth_date" class="form-label">Születésnap</label>
+-            <input type="date" class="form-control" id="birth_date">
++            <input type="date" class="form-control" id="birth_date" name="birth_date">
+         </div>
+-
++        <input type="hidden" name="action" value="register">
+         <div class="mb-3">
+         <button type="submit" class="btn btn-signin btn-block w-100">Regisztráció</button>
+         </div>
+         <button type="reset" class="btn btn-signin btn-block w-100 resetButton">Törlés</button>
++
++
++
+     </form>
+ 
+ 
+Index: forgot_password.html
+===================================================================
+diff --git a/forgot_password.html b/forgot_password.php
+rename from forgot_password.html
+rename to forgot_password.php
+--- a/forgot_password.html	
++++ b/forgot_password.php	
+@@ -175,7 +175,7 @@
+         <h2 class="text-center">
+             <img src="images/logo.png" alt="restaurant_logo" style="max-height: 50px;">
+         </h2>
+-        <form>
++        <form action="web.php" method="post" id="resetForm">
+             <div class="alert alert-warning" role="alert"><small>
+                 Elfelejtetted a jelszavad? Semmi gond! Add meg az e-mail címed, amellyel regisztráltál,
+                 és küldünk neked egy linket, amelyen keresztül beállíthatod az új jelszavad.
+@@ -185,15 +185,15 @@
+             </div>
+             <div class="form-group">
+                 <label for="email">Email:</label>
+-                <input type="email" class="form-control" id="email" placeholder="felhasználó@mail.com">
++                <input type="email" class="form-control" id="email" name="email" placeholder="felhasználó@mail.com">
+             </div>
+ 
+-
++            <input type="hidden" name="action" value="forget">
+             <button type="submit" class="btn btn-signin btn-block">Új jelszó kérése</button>
+ 
+ 
+             <div class="form-footer d-flex justify-content-end mt-3">
+-                <a href="login.html">Bejelentkezés</a>
++                <a href="login.php">Bejelentkezés</a>
+             </div>
+         </form>
+     </div>

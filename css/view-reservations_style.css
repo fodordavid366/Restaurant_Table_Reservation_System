@@ -1,0 +1,131 @@
+body {
+    position: relative;
+    background-color: #E2BA6F;
+}
+
+.section {
+    padding: 70px 50px;
+}
+
+/*Section 1*/
+#section1{
+    background-color: #252122;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: contain;
+}
+
+/*Navbar css*/
+.navbar-nav .nav-link {
+
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff;
+    border-bottom: 2px solid #ff4500;
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(5px); /* Safari */
+    transition: background-color 0.3s ease, position 0.3s ease; /* Simulás a változásokhoz */
+}
+
+/* Navbar logo */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand-name {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-left: 10px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color: #000;
+    border: none;
+    cursor: pointer;
+    border-radius: 25px;
+    color: #fff;
+}
+
+.dropbtn img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown:hover .dropbtn {
+    background-color: #ff4500;
+}
+
+.title {
+    font-family: "Dancing Script", cursive;
+    text-align: center;
+    padding-bottom: 1em;
+}
+
+/*Button*/
+.btn-signin {
+    background-color: #ff4500;
+    border-color: #ff4500;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-signin:hover {
+    background-color: #ff5733;
+    border-color: #ff5733;
+}
+
+
+table th, table td {
+    padding: 15px;
+    text-align: center;
+    border: none;
+}
+
+table {
+    border: 3px solid #fffff0;
+}
+
+.username {
+    margin-left: 15px;
+    margin-top: 5px;
+    font-weight: bolder;
+}

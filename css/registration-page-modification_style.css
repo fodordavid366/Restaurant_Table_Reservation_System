@@ -1,0 +1,80 @@
+body {
+    background-image: url('../images/registration_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#section1{
+    background-color: #000;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: contain;
+}
+
+.registration-form {
+    background-color: rgba(0, 0, 0, 0.8);
+    margin-top: 100px;
+    margin-bottom: 90px;
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+}
+
+
+.btn-signin {
+    background-color: #ff4500;
+    border-color: #ff4500;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-signin:hover {
+    background-color: #ff5733;
+    border-color: #ff5733;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: "Dancing Script", cursive;
+}
+
+
+/*Navbar css*/
+.navbar-nav .nav-link {
+
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff;
+    border-bottom: 2px solid #ff4500;
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(5px); /* Safari */
+    transition: background-color 0.3s ease, position 0.3s ease; /* Simulás a változásokhoz */
+}
+
+.navbar-brand-name {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-left: 10px;
+}
+
+.alert-top {
+    position: fixed;
+    top: 0;
+    left: auto;
+    right: auto;
+    margin-top: 2rem;
+    z-index: 1050; /* Ensure the alert is above other content */
+}
